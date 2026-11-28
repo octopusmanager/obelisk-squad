@@ -116,7 +116,7 @@ document.querySelectorAll('[data-s]').forEach(function(x){x.classList.toggle('hi
 document.querySelectorAll('.tabs .pill').forEach(function(x){x.classList.toggle('on',x.dataset.v===v)})}
 window.addEventListener('hashchange',route);route();
 
-var BOT='YOUR_BOT_USERNAME',me=null,STAFF=['helper','mod','owner'],RL={user:'Человек',helper:'Хелпер',mod:'Модератор',owner:'Владелец'};
+var BOT='Obeliskhelperbot',me=null,STAFF=['helper','mod','owner'],RL={user:'Человек',helper:'Хелпер',mod:'Модератор',owner:'Владелец'};
 function $(i){return document.getElementById(i)}
 $('botl').href='https://t.me/'+BOT;$('botl').textContent='@'+BOT;
 async function api(p,b,m){var o={credentials:'same-origin',method:m||(b?'POST':'GET')};if(b){o.headers={'Content-Type':'application/json'};o.body=JSON.stringify(b)}
