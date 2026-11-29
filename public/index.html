@@ -17,21 +17,28 @@ nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--tx);text-decoration:none}
 .logo img{width:40px;height:40px;border-radius:50%}
 .tabs{display:flex;gap:8px;margin:0 auto;flex-wrap:wrap}
-.pill{border:1px solid var(--bd);background:rgba(255,255,255,.05);color:var(--tx);border-radius:20px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+.pill{border:1px solid var(--bd);background:rgba(255,255,255,.05);color:var(--tx);border-radius:20px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s}
 .pill:hover,.pill.on{background:rgba(255,255,255,.14)}
+.pill.gold{background:#d8b36a;color:#10241a;border-color:#d8b36a;font-weight:600}
+.pill.gold:hover{background:#c9a45a}
+.pill.red{background:#a63d40;color:#fff;border-color:#a63d40}
+.pill.green{background:#2f7a4a;color:#fff;border-color:#2f7a4a}
+.pill.secret{background:rgba(216,179,106,.2);color:#d8b36a;border-color:#d8b36a;font-weight:700}
 .hero{text-align:center;padding:110px 0 70px}
 h1{font-size:clamp(40px,8vw,84px);line-height:1.02;letter-spacing:-.04em;margin:0 0 22px}
 .sub{color:var(--mut);max-width:560px;margin:0 auto 28px;line-height:1.5}
 .eyebrow{letter-spacing:.2em;font-size:12px;color:var(--mut);text-transform:uppercase}
 h2{font-size:clamp(30px,5vw,52px);letter-spacing:-.04em;line-height:1.05;margin:8px 0 28px;max-width:900px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+h3{margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .card{border:1px solid var(--bd);background:var(--card);backdrop-filter:blur(8px);border-radius:28px;padding:22px;min-height:190px}
 .card small{letter-spacing:.15em}.card p{color:var(--mut);line-height:1.5}
 footer{margin:80px auto 20px;max-width:1180px;border:1px solid var(--bd);background:rgba(8,24,18,.7);border-radius:28px;padding:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
 footer h4{margin:0 0 12px;font-size:13px;letter-spacing:.12em}
 footer a{display:block;color:var(--mut);text-decoration:none;margin:8px 0}footer a:hover{color:var(--tx)}
 .copy{grid-column:1/-1;color:var(--mut);font-size:13px;border-top:1px solid var(--bd);padding-top:16px}
-input,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--bd);border-radius:16px;color:var(--tx);padding:12px 14px;font:inherit;margin:6px 0}
+input,textarea,select{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--bd);border-radius:16px;color:var(--tx);padding:12px 14px;font:inherit;margin:6px 0}
+select option{background:#0b1f16;color:var(--tx)}
 textarea{min-height:100px;resize:vertical}
 .t{border:1px solid var(--bd);border-radius:20px;padding:16px;margin:10px 0;background:var(--card)}
 .t .r{color:#9be3b4;margin-top:8px}.m{color:var(--mut);font-size:13px}
@@ -45,63 +52,332 @@ textarea{min-height:100px;resize:vertical}
 .step p{margin:4px 0 0;color:var(--mut);line-height:1.5}
 details{border:1px solid var(--bd);background:var(--card);border-radius:18px;padding:14px 18px;margin:10px 0}
 summary{cursor:pointer;font-weight:600}details p{color:var(--mut);line-height:1.5;margin:10px 0 0}
-.pill.gold{background:#d8b36a;color:#10241a;border-color:#d8b36a;font-weight:600}
-.mod{display:flex;justify-content:flex-end;padding-top:14px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rep{color:#9be3b4}@media(max-width:600px){.row2{grid-template-columns:1fr}}
+.mod{display:flex;justify-content:flex-end;padding-top:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rep{color:#9be3b4}
+@media(max-width:600px){.row2{grid-template-columns:1fr}}
+
+/* Чат стили */
+.chat-box{border:1px solid var(--bd);background:var(--card);border-radius:22px;overflow:hidden;max-width:720px}
+.chat-header{padding:14px 18px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03)}
+.chat-messages{padding:14px 18px;max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.chat-msg{padding:10px 14px;border-radius:16px;max-width:80%;word-wrap:break-word;line-height:1.45}
+.chat-msg.me{align-self:flex-end;background:rgba(47,122,74,.35);border:1px solid rgba(47,122,74,.5)}
+.chat-msg.other{align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid var(--bd)}
+.chat-msg .nick{font-size:12px;font-weight:700;margin-bottom:4px;opacity:.7}
+.chat-msg .role-tag{font-size:10px;padding:2px 7px;border-radius:8px;margin-left:6px;font-weight:600}
+.role-helper{background:#2f6b4a;color:#9be3b4}
+.role-mod{background:#5a4b1e;color:#d8b36a}
+.role-owner{background:#7a2e2e;color:#f0a0a0}
+.role-user{background:rgba(255,255,255,.1);color:var(--mut)}
+.chat-input{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--bd);background:rgba(255,255,255,.02)}
+.chat-input input{flex:1;margin:0}
+.chat-input button{flex-shrink:0}
+.status-open{color:#9be3b4}.status-closed{color:#a63d40}
+
+/* Ticket list */
+.ticket-item{border:1px solid var(--bd);background:var(--card);border-radius:18px;padding:14px 18px;margin:8px 0;cursor:pointer;transition:background .2s;display:flex;justify-content:space-between;align-items:center}
+.ticket-item:hover{background:rgba(255,255,255,.08)}
+.ticket-item .left{display:flex;flex-direction:column;gap:4px}
+.ticket-item .tnick{font-weight:600}
+.ticket-item .tdate{font-size:12px;color:var(--mut)}
+.ticket-item .tstatus{font-size:12px;font-weight:600;padding:3px 10px;border-radius:10px}
+
+/* Market & Tools cards */
+.tool-card{border:1px solid var(--bd);background:var(--card);border-radius:22px;padding:22px;transition:transform .2s,background .2s;display:flex;flex-direction:column}
+.tool-card:hover{transform:translateY(-4px);background:rgba(255,255,255,.08)}
+.tool-card img.market-preview{width:100%;height:180px;object-fit:cover;border-radius:14px;margin-bottom:12px;background:rgba(0,0,0,.3)}
+.tool-card h4{margin:0 0 8px;font-size:18px}
+.tool-card p{color:var(--mut);line-height:1.5;margin:0 0 12px;font-size:14px;flex-grow:1}
+.tool-card .tag{font-size:11px;padding:3px 10px;border-radius:10px;background:rgba(216,179,106,.15);color:#d8b36a;display:inline-block;margin-right:6px}
+.tool-card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;color:var(--mut)}
+.price{font-size:22px;font-weight:700;color:#d8b36a;margin:8px 0}
+
+.alert-banner{padding:14px 18px;border-radius:16px;background:rgba(166,61,64,.2);border:1px solid #a63d40;color:#ffb0b0;margin:12px 0}
+.sub-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+
+/* Стили таблицы Secret вкладки (по схеме) */
+.secret-table{width:100%;border-collapse:collapse;margin-top:20px}
+.secret-table th{text-align:left;padding:12px 14px;border-bottom:2px solid var(--bd);color:#d8b36a;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.secret-table td{padding:14px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:middle;font-size:14px}
+.secret-table tr:hover td{background:rgba(255,255,255,.02)}
+.token-box{background:rgba(0,0,0,.35);padding:6px 10px;border-radius:10px;font-family:monospace;border:1px solid var(--bd);font-size:13px;word-break:break-all}
 </style></head><body>
 <div class="bg" id="bg"><div class="snow" id="snow"></div></div>
 <div class="wrap">
 <nav>
-<a class="logo" href="#home"><img src="data:image/jpeg;base64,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" alt="">Obelisk Squad</a>
-<div class="tabs"><a class="pill" data-v="home" href="#home">Главная</a><a class="pill" data-v="tickets" href="#tickets">Тикеты</a><a class="pill" data-v="contacts" href="#contacts">Контакты</a><a class="pill" data-v="account" href="#account">Кабинет</a></div>
-<a class="pill" href="https://t.me/obelisksquadd" target="_blank" rel="noopener">Telegram</a>
+<a class="logo" href="#home"><img src="data:image/jpeg;base64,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" alt="">Obelisk Squad</a>
+<div class="tabs">
+  <a class="pill" data-v="home" href="#home">Главная</a>
+  <a class="pill" data-v="tickets" href="#tickets">Тикеты</a>
+  <a class="pill" data-v="tools" href="#tools">Tools</a>
+  <a class="pill" data-v="market" href="#market">Market</a>
+  <a class="pill" data-v="contacts" href="#contacts">Контакты</a>
+  <a class="pill" data-v="account" href="#account">Кабинет</a>
+  <!-- Секретная вкладка только для yariyya / владельца -->
+  <a class="pill secret hide" id="navSecretTab" data-v="secret" href="#secret">Secret</a>
+</div>
+<a class="pill" href="https://t.me/Obeliskhelperbot" target="_blank" rel="noopener">Telegram</a>
 </nav>
 
+<!-- ===== HOME ===== -->
 <section data-s="home">
 <div class="hero2"><div><div class="eyebrow">Obelisk Squad</div><h1>Стой твёрдо.<br><span class="gold">Расти вместе.</span></h1>
-<p class="sub" style="margin-left:0">Наш Telegram-канал: новости, материалы и живое общение. Есть вопрос? Оставь тикет, и мы ответим.</p>
-<a class="pill gold" href="https://t.me/obelisksquadd" target="_blank" rel="noopener">Вступить в Telegram</a>
+<p class="sub" style="margin-left:0">Наш Telegram-канал и бот: новости, материалы, статистика продаж и поддержка. Есть вопрос? Оставь тикет, и мы ответим.</p>
+<a class="pill gold" href="https://t.me/Obeliskhelperbot" target="_blank" rel="noopener">Открыть Telegram-бота</a>
 <a class="pill" href="#tickets">Создать тикет</a></div>
 <div class="ob"><svg viewBox="0 0 120 300" aria-hidden="true"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#2f6b4a"/><stop offset="1" stop-color="#7fbf9d"/></linearGradient><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#1c4430"/><stop offset="1" stop-color="#2f6b4a"/></linearGradient></defs><polygon points="60,6 78,46 42,46" fill="#d8b36a"/><polygon points="42,46 60,46 66,290 34,290" fill="url(#g1)"/><polygon points="60,46 78,46 86,290 66,290" fill="url(#g2)"/><rect x="26" y="290" width="68" height="8" rx="3" fill="#123022"/><path d="M60 120c14-4 18 8 6 16-10 6-18-4-6-16z" fill="none" stroke="#d8b36a" stroke-width="1.5" opacity=".7"/></svg></div></div>
 <div class="eyebrow">Путь в Squad</div>
 <h2>Три шага, и ты свой.</h2>
-<div class="step"><b class="n">01</b><div><b>Загляни в канал</b><p>Читай новости и обновления в нашем Telegram.</p></div></div>
-<div class="step"><b class="n">02</b><div><b>Подпишись и общайся</b><p>Задавай вопросы, делись мнением, знакомься с командой.</p></div></div>
-<div class="step"><b class="n">03</b><div><b>Нужна помощь? Тикет</b><p>Опиши вопрос на вкладке «Тикеты», и владелец ответит.</p></div></div>
-<div class="eyebrow" style="margin-top:50px">FAQ</div><h2>Частые вопросы</h2>
-<details><summary>Как вступить?</summary><p>Подпишитесь на наш Telegram-канал @obelisksquadd.</p></details>
-<details><summary>Как связаться с владельцем?</summary><p>Создайте тикет на вкладке «Тикеты» или напишите в Telegram.</p></details>
-<details><summary>Что такое тикет?</summary><p>Это обращение: вы описываете вопрос и оставляете контакт, а мы отвечаем.</p></details>
+<div class="step"><b class="n">01</b><div><b>Загляни в канал и бот</b><p>Читай новости и отслеживай статистику товаров в боте @Obeliskhelperbot.</p></div></div>
+<div class="step"><b class="n">02</b><div><b>Подпишись и общайся</b><p>Задавай вопросы, выставляй товары на Маркет, знакомься с командой.</p></div></div>
+<div class="step"><b class="n">03</b><div><b>Нужна помощь? Тикет</b><p>Опиши вопрос на вкладке «Тикеты», и наши хелперы оперативно ответят в чате.</p></div></div>
 </section>
 
+<!-- ===== TICKETS ===== -->
 <section data-s="tickets" class="hide">
 <div style="padding-top:50px"><h2>ТИКЕТЫ</h2></div>
-<div id="tneed" class="card hide" style="max-width:640px;min-height:0">Чтобы создать тикет, <a href="#account" style="color:#d8b36a">войдите в кабинет</a>.</div>
+<div id="tneed" class="card hide" style="max-width:640px;min-height:0">Чтобы создать тикет или войти хелпером, <a href="#account" style="color:#d8b36a">войдите в кабинет</a> или <a href="#account" style="color:#d8b36a">зарегистрируйтесь</a>.</div>
+
+<div id="helperRevokedNotice" class="alert-banner hide">
+  ⚠️ <b>Вы сняты с должности хелпера владельцем.</b> Ваш токен доступа был отозван.
+</div>
+
 <div id="tbox" class="hide">
-<div class="card" style="max-width:640px;min-height:0"><b>Новый тикет</b>
-<textarea id="tm" placeholder="Опишите вопрос" maxlength="1500"></textarea>
-<button class="pill gold" id="send">Отправить</button> <span class="m" id="st"></span></div>
-<div style="margin-top:36px"><b>Свои тикеты</b>
-<div class="row2 m" style="margin:10px 0"><div>Тикет</div><div>Ответ</div></div><div id="mine"></div></div>
-<div style="margin-top:30px"><a class="pill" href="https://t.me/obelisksquadd" target="_blank" rel="noopener">Связаться с модератором</a></div>
-</div></section>
-<section data-s="account" class="hide">
-<div style="padding-top:50px"><h2>Кабинет</h2></div>
-<div id="login" class="card" style="max-width:460px;min-height:0"><b>Вход</b>
-<input id="ln" placeholder="Ник" autocomplete="username"><input id="lp" type="password" placeholder="Пароль" autocomplete="current-password">
-<button class="pill gold" id="lb">Войти</button> <span class="m" id="ls"></span>
-<p class="m">Нет аккаунта? Напишите команду /register в Telegram-боте <a id="botl" href="#" target="_blank" rel="noopener" style="color:#d8b36a">бот</a>. После одобрения владельцем вход заработает.</p></div>
-<div id="panel" class="card hide" style="max-width:460px;min-height:0"><b id="pn"></b><div class="m" id="pr"></div><button class="pill" id="lo" style="margin-top:12px">Выйти</button></div>
-<div id="adm" class="hide" style="margin-top:40px"><h2 style="font-size:28px">Входящие тикеты</h2><div id="list"></div></div>
+  <div class="sub-tabs" style="margin-top:10px">
+    <button class="pill on" id="subtabUserTickets">Мои тикеты</button>
+    <button class="pill" id="subtabHelperZone">Вход хелпера (Токен)</button>
+  </div>
+
+  <div id="ticketUserArea">
+    <div class="card" style="max-width:640px;min-height:0"><b>Новый тикет</b>
+    <textarea id="tm" placeholder="Опишите ваш вопрос..." maxlength="1500"></textarea>
+    <button class="pill gold" id="send">Отправить</button> <span class="m" id="st"></span></div>
+
+    <div style="margin-top:36px"><b>Мои тикеты</b>
+    <div id="mine" style="margin-top:10px"></div></div>
+  </div>
+
+  <div id="ticketHelperArea" class="hide">
+    <div id="helperAuthBox" class="card" style="max-width:540px;min-height:0">
+      <b>🔑 Авторизация хелпера</b>
+      <p class="m">Токен выдается владельцем yariyya во вкладке Secret или боте. Вводите токен при каждом входе в панель хелпера.</p>
+      <input id="ht_token" type="password" placeholder="Введите токен хелпера (obelisktoken-...)" autocomplete="off">
+      <div style="display:flex;gap:10px;align-items:center;margin-top:8px">
+        <button class="pill gold" id="btnApplyHelperToken">Активировать токен</button>
+        <span class="m" id="ht_status"></span>
+      </div>
+    </div>
+
+    <div id="adm" class="hide" style="margin-top:30px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <h3 style="margin:0">Входящие тикеты команды</h3>
+        <button class="pill" id="btnExitHelper" style="font-size:12px">Сбросить сессию токена</button>
+      </div>
+      <div id="list" style="margin-top:14px"></div>
+    </div>
+  </div>
+</div>
+
+<div id="chatView" class="hide" style="max-width:720px">
+<button class="pill" id="backToList" style="margin-bottom:16px">&larr; Назад к тикетам</button>
+<div class="chat-box">
+  <div class="chat-header">
+    <div><b id="chatTitle">Тикет</b> <span class="m" id="chatAuthor"></span></div>
+    <div id="chatActions"></div>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-input" id="chatInputArea">
+    <input id="chatInput" placeholder="Напишите сообщение..." maxlength="1500">
+    <button class="pill gold" id="chatSend">Отправить</button>
+  </div>
+</div>
+</div>
 </section>
 
+<!-- ===== TOOLS ===== -->
+<section data-s="tools" class="hide">
+<div style="padding-top:50px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
+  <div>
+    <div class="eyebrow">Инструменты</div>
+    <h2>Tools</h2>
+    <p class="sub" style="margin-left:0">Каталог полезных инструментов и утилит сообщества Obelisk Squad.</p>
+  </div>
+  <button class="pill gold" id="btnOpenNewTool">+ Добавить инструмент</button>
+</div>
+
+<div id="newToolCard" class="card hide" style="max-width:640px;margin:20px 0;min-height:0">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <b>Добавить инструмент в Tools</b>
+    <button class="pill" id="btnCloseNewTool" style="font-size:12px;padding:4px 10px">&times;</button>
+  </div>
+  <div id="toolsNeedAuth" class="hide" style="color:var(--mut);margin-bottom:10px">
+    Чтобы добавить инструмент, необходимо <a href="#account" style="color:#d8b36a">войти в кабинет</a>.
+  </div>
+  <div id="toolsFormInputs">
+    <input id="tl_title" placeholder="Название инструмента (например, DNS Checker)" maxlength="80">
+    <div class="row2">
+      <select id="tl_tag">
+        <option value="Утилита">Утилита</option>
+        <option value="Сеть">Сеть</option>
+        <option value="Безопасность">Безопасность</option>
+        <option value="Генератор">Генератор</option>
+        <option value="Анализатор">Анализатор</option>
+        <option value="Скрипт">Скрипт</option>
+        <option value="Другое">Другое</option>
+      </select>
+      <input id="tl_link" placeholder="Ссылка (https://... или Telegram)" maxlength="300">
+    </div>
+    <textarea id="tl_desc" placeholder="Описание возможностей инструмента..." maxlength="500"></textarea>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+      <button class="pill gold" id="btnPublishTool">Опубликовать инструмент</button>
+      <span class="m" id="tl_status"></span>
+    </div>
+  </div>
+</div>
+
+<div class="grid" id="toolsGrid" style="margin-top:20px"></div>
+<div id="toolsEmpty" class="card hide" style="text-align:center;padding:40px;min-height:0">
+  <p class="m">В разделе Tools пока пусто. Нажмите «+ Добавить инструмент», чтобы разместить первую утилиту!</p>
+</div>
+</section>
+
+<!-- ===== MARKET ===== -->
+<section data-s="market" class="hide">
+<div style="padding-top:50px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
+  <div>
+    <div class="eyebrow">Маркетплейс</div>
+    <h2>Market</h2>
+    <p class="sub" style="margin-left:0">Товары от участников. Статистику просмотров и продаж смотрите в боте @Obeliskhelperbot через команду /stats.</p>
+  </div>
+  <button class="pill gold" id="btnOpenNewItem">+ Выставить товар</button>
+</div>
+
+<div class="alert-banner" style="font-size:13px;margin-top:16px">
+  🛡️ <b>Правила безопасности Маркета:</b> Публикация психотропных/наркотических веществ, сомнительных препаратов или нелегальных услуг <b>строго запрещена</b>. Нарушители блокируются навсегда автоматически с уведомлением владельцу.
+</div>
+
+<div id="newItemCard" class="card hide" style="max-width:640px;margin:20px 0;min-height:0">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <b>Выставить товар в Маркет</b>
+    <button class="pill" id="btnCloseNewItem" style="font-size:12px;padding:4px 10px">&times;</button>
+  </div>
+  <div id="marketNeedAuth" class="hide" style="color:var(--mut);margin-bottom:10px">
+    Чтобы выставить товар, необходимо <a href="#account" style="color:#d8b36a">войти в кабинет</a>.
+  </div>
+  <div id="marketFormInputs">
+    <input id="mi_title" placeholder="Название товара (например, Скрипт бэкапа)" maxlength="80">
+    <div class="row2">
+      <input id="mi_price" placeholder="Цена (например, 500 ₽ или $10)" maxlength="30">
+      <select id="mi_tag">
+        <option value="Скрипт">Скрипт</option>
+        <option value="Утилита">Утилита</option>
+        <option value="Дизайн">Дизайн</option>
+        <option value="Услуга">Услуга</option>
+        <option value="Бот">Бот</option>
+        <option value="Конфиг">Конфиг</option>
+        <option value="Другое">Другое</option>
+      </select>
+    </div>
+    <input id="mi_img" placeholder="Ссылка на фото товара (https://... URL картинки) [необязательно]">
+    <input id="mi_contact" placeholder="Контакт для связи (Telegram, @username или ник)" maxlength="100">
+    <textarea id="mi_desc" placeholder="Подробное описание товара..." maxlength="1000"></textarea>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+      <button class="pill gold" id="btnPublishItem">Опубликовать в Маркет</button>
+      <span class="m" id="mi_status"></span>
+    </div>
+  </div>
+</div>
+
+<div class="grid" id="marketGrid" style="margin-top:20px"></div>
+<div id="marketEmpty" class="card hide" style="text-align:center;padding:40px;min-height:0">
+  <p class="m">В маркете пока нет товаров. Будьте первыми, кто выставит свой товар!</p>
+</div>
+</section>
+
+<!-- ===== CONTACTS ===== -->
 <section data-s="contacts" class="hide"><div style="padding-top:60px"><h2>Контакты</h2>
-<a class="pill" href="https://t.me/obelisksquadd" target="_blank" rel="noopener">Telegram: @obelisksquadd</a></div></section>
+<a class="pill" href="https://t.me/Obeliskhelperbot" target="_blank" rel="noopener">Telegram-бот: @Obeliskhelperbot</a></div></section>
+
+<!-- ===== ACCOUNT ===== -->
+<section data-s="account" class="hide">
+<div style="padding-top:50px"><h2>Кабинет</h2></div>
+
+<div id="bannedCard" class="alert-banner hide" style="max-width:540px">
+  <h3>🚫 Ваш аккаунт заблокирован</h3>
+  <p id="bannedReason" style="margin:8px 0 0"></p>
+</div>
+
+<div id="authBlock" class="card" style="max-width:460px;min-height:0">
+<div class="sub-tabs">
+  <button class="pill on" id="tabLogin" data-auth="login">Вход</button>
+  <button class="pill" id="tabReg" data-auth="register">Регистрация</button>
+</div>
+
+<div id="loginForm">
+<input id="ln" placeholder="Ник" autocomplete="username">
+<input id="lp" type="password" placeholder="Пароль" autocomplete="current-password">
+<button class="pill gold" id="lb">Войти</button> <span class="m" id="ls"></span>
+<p class="m">Привяжите аккаунт в боте <a id="botl" href="#" target="_blank" rel="noopener" style="color:#d8b36a">@Obeliskhelperbot</a> командой <code>/link ваш_логин</code>, чтобы отслеживать продажи и баланс.</p>
+</div>
+
+<div id="regForm" class="hide">
+<input id="rn" placeholder="Ник (3–30 символов, буквы, цифры, _, -)" autocomplete="username">
+<input id="rp" type="password" placeholder="Пароль (от 4 символов)" autocomplete="new-password">
+<input id="rp2" type="password" placeholder="Повторите пароль" autocomplete="new-password">
+<button class="pill gold" id="rb">Зарегистрироваться</button> <span class="m" id="rs"></span>
+</div>
+</div>
+
+<div id="panel" class="card hide" style="max-width:460px;min-height:0">
+<b id="pn"></b><div class="m" id="pr"></div>
+<div style="margin-top:12px;display:flex;gap:10px">
+  <button class="pill" id="lo">Выйти</button>
+  <a class="pill gold" href="https://t.me/Obeliskhelperbot" target="_blank" rel="noopener">Бот статистики</a>
+</div>
+</div>
+</section>
+
+<!-- ===== SECRET TAB (ТОЛЬКО ДЛЯ yariyya) ===== -->
+<section data-s="secret" class="hide">
+<div style="padding-top:50px">
+  <div class="eyebrow" style="color:#d8b36a">Секретная панель владельца</div>
+  <h2>TOKEN LIST</h2>
+  <p class="sub" style="margin-left:0">Управление токенами хелперов и доступом команды Obelisk Squad.</p>
+</div>
+
+<!-- Блок создания нового токена -->
+<div class="card" style="max-width:540px;min-height:0;margin-bottom:24px">
+  <b>Выдать токен хелпера</b>
+  <div style="display:flex;gap:10px;margin-top:10px">
+    <input id="sec_nick" placeholder="Логин пользователя (например, helper1)" style="margin:0">
+    <button class="pill gold" id="sec_btnCreateToken" style="flex-shrink:0">Создать токен</button>
+  </div>
+  <span class="m" id="sec_createStatus" style="display:inline-block;margin-top:6px"></span>
+</div>
+
+<!-- Таблица токенов по схеме пользователя -->
+<div class="card" style="min-height:0;overflow-x:auto">
+  <table class="secret-table">
+    <thead>
+      <tr>
+        <th style="width:220px">LOGIN1-TOKEN 1</th>
+        <th style="width:140px">Rm token</th>
+        <th style="width:180px">посмотреть токен</th>
+        <th>Токен доступа</th>
+      </tr>
+    </thead>
+    <tbody id="sec_tokensList"></tbody>
+  </table>
+  <div id="sec_empty" class="m hide" style="text-align:center;padding:24px">Токенов пока нет. Введите логин выше, чтобы выдать первый токен.</div>
+</div>
+</section>
 
 <footer>
-<div><img src="data:image/jpeg;base64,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" width="64" height="64" style="border-radius:16px" alt=""><h3 style="margin:10px 0 4px">Community</h3><span class="m">Obelisk Squad: люди, материалы и быстрый доступ к нужному.</span></div>
-<div><h4>НАВИГАЦИЯ</h4><a href="#home">Главная</a><a href="#tickets">Тикеты</a><a href="#contacts">Контакты</a></div>
-<div><h4>КОНТАКТЫ</h4><a href="https://t.me/obelisksquadd" target="_blank" rel="noopener">Telegram: @obelisksquadd</a></div>
-<div class="copy">Copyright © 2026 Obelisk Squad. All rights reserved.</div>
+<div><img src="data:image/jpeg;base64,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" width="64" height="64" style="border-radius:16px" alt=""><h3 style="margin:10px 0 4px">Community</h3><span class="m">Obelisk Squad: сообщество, маркетплейс и прямая связь.</span></div>
+<div><h4>НАВИГАЦИЯ</h4><a href="#home">Главная</a><a href="#tickets">Тикеты</a><a href="#tools">Tools</a><a href="#market">Market</a><a href="#contacts">Контакты</a></div>
+<div><h4>КОНТАКТЫ</h4><a href="https://t.me/Obeliskhelperbot" target="_blank" rel="noopener">Telegram: @Obeliskhelperbot</a></div>
+<div class="copy">Copyright &copy; 2026 Obelisk Squad. All rights reserved.</div>
 </footer>
 </div>
 <script>
@@ -111,37 +387,733 @@ var cols=['#d8b36a','#6fae8a','#c9a45a','#7fbf9d'];
 for(i=0;i<14;i++){e=document.createElement('div');e.className='b';var s=30+Math.random()*60;
 e.style.cssText='width:'+s+'px;height:'+s+'px;left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;background:'+cols[i%4]+';animation-delay:-'+Math.random()*9+'s';bg.insertBefore(e,sn)}
 for(i=0;i<50;i++){e=document.createElement('i');e.style.cssText='left:'+Math.random()*100+'%;animation-duration:'+(8+Math.random()*12)+'s;animation-delay:-'+Math.random()*15+'s';sn.appendChild(e)}
-function route(){var v=(location.hash||'#home').slice(1);if(['home','tickets','contacts','account'].indexOf(v)<0)v='home';
-document.querySelectorAll('[data-s]').forEach(function(x){x.classList.toggle('hide',x.dataset.s!==v)});
-document.querySelectorAll('.tabs .pill').forEach(function(x){x.classList.toggle('on',x.dataset.v===v)})}
+
+var PAGES=['home','tickets','tools','market','contacts','account','secret'];
+function route(){
+  var v=(location.hash||'#home').slice(1);
+  if(PAGES.indexOf(v)<0)v='home';
+  if(v==='secret'&&(!me||me.nick.toLowerCase()!=='yariyya')){
+    v='home';
+    location.hash='#home';
+  }
+  document.querySelectorAll('[data-s]').forEach(function(x){x.classList.toggle('hide',x.dataset.s!==v)});
+  document.querySelectorAll('.tabs .pill').forEach(function(x){x.classList.toggle('on',x.dataset.v===v)});
+  if(v==='tickets'){showTicketList()}
+  if(v==='market'){loadMarket()}
+  if(v==='tools'){loadTools()}
+  if(v==='secret'){loadSecretTokens()}
+}
 window.addEventListener('hashchange',route);route();
 
-var BOT='Obeliskhelperbot',me=null,STAFF=['helper','mod','owner'],RL={user:'Человек',helper:'Хелпер',mod:'Модератор',owner:'Владелец'};
+var BOT='Obeliskhelperbot',me=null,STAFF=['helper','mod','owner'],
+RL={user:'Человек',helper:'Хелпер',mod:'Модератор',owner:'Владелец'};
+var currentHelperToken=sessionStorage.getItem('ob_helper_token')||'';
+var chatPoll=null;
 function $(i){return document.getElementById(i)}
 $('botl').href='https://t.me/'+BOT;$('botl').textContent='@'+BOT;
-async function api(p,b,m){var o={credentials:'same-origin',method:m||(b?'POST':'GET')};if(b){o.headers={'Content-Type':'application/json'};o.body=JSON.stringify(b)}
-var r=await fetch('/api/'+p,o),d={};try{d=await r.json()}catch(e){}if(!r.ok)throw new Error(d.error||'Ошибка');return d}
-function tx(t,c){var d=document.createElement('div');if(c)d.className=c;d.textContent=t;return d}
-function renderMine(a){var L=$('mine');L.textContent='';if(!a.length){L.appendChild(tx('У вас пока нет тикетов','m'));return}
-a.forEach(function(t){var r=document.createElement('div');r.className='row2';r.style.margin='8px 0';
-r.appendChild(tx(t.text,'t'));r.appendChild(tx(t.reply||'Ожидает ответа',t.reply?'t rep':'t m'));L.appendChild(r)})}
-function renderAdm(a){var L=$('list');L.textContent='';if(!a.length){L.appendChild(tx('Пока нет тикетов','m'));return}
-a.forEach(function(t){var b=document.createElement('div');b.className='t';
-b.appendChild(tx(t.author_nick,'m'));b.appendChild(tx(t.text));
-var i=document.createElement('input');i.placeholder='Ответ';i.value=t.reply||'';
-var bt=document.createElement('button');bt.className='pill';bt.textContent='Сохранить ответ';
-bt.onclick=async function(){try{await api('reply',{id:t.id,reply:i.value});bt.textContent='Сохранено'}catch(e){bt.textContent=e.message}};
-b.appendChild(i);b.appendChild(bt);L.appendChild(b)})}
-async function loadT(){try{var d=await api('tickets');renderMine(d.mine);if(d.all)renderAdm(d.all)}catch(e){}}
-function ui(){var on=!!me;$('login').classList.toggle('hide',on);$('panel').classList.toggle('hide',!on);
-$('tneed').classList.toggle('hide',on);$('tbox').classList.toggle('hide',!on);
-var staff=on&&STAFF.indexOf(me.role)>=0;$('adm').classList.toggle('hide',!staff);
-if(on){$('pn').textContent=me.nick;$('pr').textContent='Роль: '+(RL[me.role]||me.role);loadT()}}
-$('lb').onclick=async function(){$('ls').textContent='';try{me=await api('login',{nick:$('ln').value.trim(),password:$('lp').value});$('lp').value='';ui()}catch(e){$('ls').textContent=e.message}};
+
+async function api(p,b,m){
+  var o={credentials:'same-origin',method:m||(b?'POST':'GET')};
+  o.headers={'Content-Type':'application/json'};
+  if(currentHelperToken){
+    o.headers['x-helper-token']=currentHelperToken;
+  }
+  if(b){o.body=JSON.stringify(b)}
+  var r=await fetch('/api/'+p,o),d={};
+  try{d=await r.json()}catch(e){}
+  if(!r.ok)throw new Error(d.error||'Ошибка ('+r.status+')');
+  return d;
+}
+
+// === AUTH TABS ===
+$('tabLogin').onclick=function(){
+  $('tabLogin').classList.add('on');$('tabReg').classList.remove('on');
+  $('loginForm').classList.remove('hide');$('regForm').classList.add('hide');
+};
+$('tabReg').onclick=function(){
+  $('tabReg').classList.add('on');$('tabLogin').classList.remove('on');
+  $('regForm').classList.remove('hide');$('loginForm').classList.add('hide');
+};
+
+// === REGISTER ===
+$('rb').onclick=async function(){
+  $('rs').textContent='';
+  var n=$('rn').value.trim(), p=$('rp').value, p2=$('rp2').value;
+  if(!n||!p){$('rs').textContent='Заполните все поля';return}
+  if(p!==p2){$('rs').textContent='Пароли не совпадают';return}
+  if(p.length<4){$('rs').textContent='Пароль минимум 4 символа';return}
+  $('rb').disabled=true;
+  $('rs').textContent='Регистрация...';
+  try{
+    me=await api('register',{nick:n,password:p});
+    $('rp').value='';$('rp2').value='';$('rn').value='';
+    $('rs').textContent='';
+    ui();
+  }catch(e){
+    $('rs').textContent=e.message;
+  }finally{
+    $('rb').disabled=false;
+  }
+};
+$('rp').onkeydown=function(e){if(e.key==='Enter')$('rb').click()};
+$('rp2').onkeydown=function(e){if(e.key==='Enter')$('rb').click()};
+$('rn').onkeydown=function(e){if(e.key==='Enter')$('rp').focus()};
+
+// === LOGIN / LOGOUT ===
+$('lb').onclick=async function(){
+  $('ls').textContent='';
+  var n=$('ln').value.trim(), p=$('lp').value;
+  if(!n||!p){$('ls').textContent='Введите логин и пароль';return}
+  $('lb').disabled=true;
+  $('ls').textContent='Вход...';
+  try{
+    me=await api('login',{nick:n,password:p});
+    $('lp').value='';
+    $('ls').textContent='';
+    ui();
+  }catch(e){
+    $('ls').textContent=e.message;
+  }finally{
+    $('lb').disabled=false;
+  }
+};
+$('ln').onkeydown=function(e){if(e.key==='Enter')$('lp').focus()};
 $('lp').onkeydown=function(e){if(e.key==='Enter')$('lb').click()};
-$('lo').onclick=async function(){try{await api('me',null,'DELETE')}catch(e){}me=null;ui()};
-$('send').onclick=async function(){var t=$('tm').value.trim();if(!t){$('st').textContent='Введите текст';return}
-try{await api('tickets',{text:t});$('tm').value='';$('st').textContent='Тикет отправлен';loadT()}catch(e){$('st').textContent=e.message}};
-api('me').then(function(d){me=d;ui()}).catch(function(){ui()});
+$('lo').onclick=async function(){
+  try{await api('me',null,'DELETE')}catch(e){}
+  me=null;
+  sessionStorage.removeItem('ob_helper_token');
+  currentHelperToken='';
+  ui();
+};
+
+// === TICKETS & HELPER TOKEN SYSTEM ===
+$('subtabUserTickets').onclick=function(){
+  $('subtabUserTickets').classList.add('on');$('subtabHelperZone').classList.remove('on');
+  $('ticketUserArea').classList.remove('hide');$('ticketHelperArea').classList.add('hide');
+};
+$('subtabHelperZone').onclick=function(){
+  $('subtabHelperZone').classList.add('on');$('subtabUserTickets').classList.remove('on');
+  $('ticketHelperArea').classList.remove('hide');$('ticketUserArea').classList.add('hide');
+  checkHelperAccessState();
+};
+
+$('btnApplyHelperToken').onclick=async function(){
+  var tk=$('ht_token').value.trim();
+  var st=$('ht_status');
+  st.textContent='';
+  if(!tk){st.textContent='Введите токен';return}
+  try{
+    await api('helper_token',{token:tk});
+    currentHelperToken=tk;
+    sessionStorage.setItem('ob_helper_token',tk);
+    st.textContent='Успешно!';
+    $('ht_token').value='';
+    loadT();
+  }catch(e){
+    st.textContent=e.message;
+  }
+};
+
+$('btnExitHelper').onclick=function(){
+  sessionStorage.removeItem('ob_helper_token');
+  currentHelperToken='';
+  $('adm').classList.add('hide');
+  $('helperAuthBox').classList.remove('hide');
+  loadT();
+};
+
+function checkHelperAccessState(){
+  var hasToken=!!currentHelperToken;
+  var isPrivileged=me&&(me.role==='owner'||me.role==='mod');
+  if(hasToken||isPrivileged){
+    $('helperAuthBox').classList.add('hide');
+    $('adm').classList.remove('hide');
+  } else {
+    $('helperAuthBox').classList.remove('hide');
+    $('adm').classList.add('hide');
+  }
+}
+
+function showTicketList(){
+  $('tbox').classList.toggle('hide',!me);
+  $('tneed').classList.toggle('hide',!!me);
+  $('chatView').classList.add('hide');
+  if(chatPoll){clearInterval(chatPoll);chatPoll=null}
+}
+
+function renderTicketItem(t,isStaff){
+  var d=document.createElement('div');d.className='ticket-item';
+  var left=document.createElement('div');left.className='left';
+  var nick=document.createElement('div');nick.className='tnick';
+  nick.textContent=isStaff?(t.author_nick+' → Тикет'):('Тикет от '+new Date(t.created_at).toLocaleDateString('ru'));
+  var date=document.createElement('div');date.className='tdate';date.textContent=new Date(t.created_at).toLocaleString('ru');
+  left.appendChild(nick);left.appendChild(date);
+  var st=document.createElement('span');st.className='tstatus '+(t.status==='open'?'status-open':'status-closed');
+  st.textContent=t.status==='open'?'Открыт':'Закрыт';
+  st.style.background=t.status==='open'?'rgba(47,122,74,.2)':'rgba(166,61,64,.2)';
+  d.appendChild(left);d.appendChild(st);
+  d.onclick=function(){openChat(t.id)};
+  return d;
+}
+
+async function loadT(){
+  try{
+    var d=await api('tickets');
+    if(d.revoked){
+      $('helperRevokedNotice').classList.remove('hide');
+      currentHelperToken='';
+      sessionStorage.removeItem('ob_helper_token');
+    } else {
+      $('helperRevokedNotice').classList.add('hide');
+    }
+
+    var mine=$('mine');mine.textContent='';
+    if(!d.mine||!d.mine.length){
+      var m=document.createElement('div');m.className='m';m.textContent='У вас пока нет тикетов';mine.appendChild(m);
+    } else {
+      d.mine.forEach(function(t){mine.appendChild(renderTicketItem(t,false))});
+    }
+
+    if(d.canViewStaff&&d.all){
+      $('helperAuthBox').classList.add('hide');
+      $('adm').classList.remove('hide');
+      var list=$('list');list.textContent='';
+      if(!d.all.length){
+        var m2=document.createElement('div');m2.className='m';m2.textContent='Пока нет входящих тикетов';list.appendChild(m2);
+      } else {
+        d.all.forEach(function(t){list.appendChild(renderTicketItem(t,true))});
+      }
+    } else {
+      $('adm').classList.add('hide');
+      $('helperAuthBox').classList.remove('hide');
+    }
+  }catch(e){}
+}
+
+function roleTag(role){
+  var s=document.createElement('span');s.className='role-tag role-'+role;s.textContent=RL[role]||role;return s;
+}
+
+function renderMsg(m){
+  var d=document.createElement('div');d.className='chat-msg '+(me&&m.sender_nick===me.nick?'me':'other');
+  var n=document.createElement('div');n.className='nick';n.textContent=m.sender_nick;n.appendChild(roleTag(m.sender_role));
+  var t=document.createElement('div');t.textContent=m.text;
+  var time=document.createElement('div');time.className='m';time.style.marginTop='4px';time.style.textAlign='right';
+  time.textContent=new Date(m.created_at).toLocaleTimeString('ru', {hour:'2-digit',minute:'2-digit'});
+  d.appendChild(n);d.appendChild(t);d.appendChild(time);return d;
+}
+
+var currentTicketId=null;
+async function openChat(id){
+  currentTicketId=id;
+  $('tbox').classList.add('hide');$('tneed').classList.add('hide');
+  $('chatView').classList.remove('hide');
+  await refreshChat();
+  if(chatPoll)clearInterval(chatPoll);
+  chatPoll=setInterval(refreshChat,4000);
+}
+
+async function refreshChat(){
+  if(!currentTicketId)return;
+  try{
+    var d=await api('chat?id='+currentTicketId);
+    $('chatTitle').textContent='Тикет: '+d.ticket.author_nick;
+    $('chatAuthor').textContent=d.ticket.status==='open'?'(Открыт)':'(Закрыт)';
+    $('chatAuthor').className='m '+(d.ticket.status==='open'?'status-open':'status-closed');
+    var msgs=$('chatMessages');msgs.textContent='';
+    d.messages.forEach(function(m){msgs.appendChild(renderMsg(m))});
+    msgs.scrollTop=msgs.scrollHeight;
+    
+    var acts=$('chatActions');acts.textContent='';
+    var canManage=(me&&(me.role==='owner'||me.role==='mod'))||!!currentHelperToken;
+    if(canManage){
+      var btn=document.createElement('button');
+      btn.className='pill '+(d.ticket.status==='open'?'red':'green');
+      btn.textContent=d.ticket.status==='open'?'Закрыть тикет':'Открыть тикет';
+      btn.style.fontSize='12px';btn.style.padding='5px 12px';
+      btn.onclick=async function(){
+        await api('chat',{id:currentTicketId,action:d.ticket.status==='open'?'close':'open'},'PATCH');
+        refreshChat();
+      };
+      acts.appendChild(btn);
+    }
+    $('chatInputArea').classList.toggle('hide',d.ticket.status==='closed');
+  }catch(e){
+    $('chatMessages').textContent=e.message||'Ошибка доступа к тикету';
+  }
+}
+
+$('chatSend').onclick=async function(){
+  var t=$('chatInput').value.trim();if(!t)return;
+  try{await api('chat',{id:currentTicketId,text:t});$('chatInput').value='';refreshChat()}catch(e){alert(e.message)}
+};
+$('chatInput').onkeydown=function(e){if(e.key==='Enter')$('chatSend').click()};
+
+$('backToList').onclick=function(){
+  if(chatPoll){clearInterval(chatPoll);chatPoll=null}
+  currentTicketId=null;
+  $('chatView').classList.add('hide');
+  $('tbox').classList.remove('hide');
+  loadT();
+};
+
+$('send').onclick=async function(){
+  var t=$('tm').value.trim();if(!t){$('st').textContent='Введите текст';return}
+  try{
+    var r=await api('tickets',{text:t});
+    $('tm').value='';
+    $('st').textContent='Тикет создан!';
+    loadT();
+    if(r.id)setTimeout(function(){openChat(r.id)},400);
+  }catch(e){$('st').textContent=e.message}
+};
+
+// === TOOLS LOGIC ===
+$('btnOpenNewTool').onclick=function(){
+  var card=$('newToolCard');
+  var isHidden=card.classList.contains('hide');
+  if(isHidden){
+    card.classList.remove('hide');
+    $('toolsNeedAuth').classList.toggle('hide',!!me);
+    $('toolsFormInputs').classList.toggle('hide',!me);
+  } else {
+    card.classList.add('hide');
+  }
+};
+$('btnCloseNewTool').onclick=function(){$('newToolCard').classList.add('hide')};
+
+$('btnPublishTool').onclick=async function(){
+  var title=$('tl_title').value.trim();
+  var tag=$('tl_tag').value;
+  var link=$('tl_link').value.trim();
+  var desc=$('tl_desc').value.trim();
+  var st=$('tl_status');
+  st.textContent='';
+
+  if(!title||!link||!desc){
+    st.textContent='Заполните все поля';
+    return;
+  }
+  try{
+    await api('tools',{title:title,tag:tag,link:link,description:desc});
+    st.textContent='Инструмент добавлен!';
+    $('tl_title').value='';$('tl_link').value='';$('tl_desc').value='';
+    setTimeout(function(){$('newToolCard').classList.add('hide');st.textContent=''},1200);
+    loadTools();
+  }catch(e){
+    st.textContent=e.message;
+  }
+};
+
+async function deleteToolItem(id){
+  if(!confirm('Удалить этот инструмент?'))return;
+  try{
+    await api('tools?id='+id,null,'DELETE');
+    loadTools();
+  }catch(e){
+    alert(e.message);
+  }
+}
+
+async function loadTools(){
+  try{
+    var d=await api('tools');
+    var items=d.items||[];
+    var grid=$('toolsGrid');
+    var empty=$('toolsEmpty');
+    grid.textContent='';
+    if(!items.length){
+      empty.classList.remove('hide');
+      return;
+    }
+    empty.classList.add('hide');
+    items.forEach(function(item){
+      var card=document.createElement('div');
+      card.className='tool-card';
+
+      var top=document.createElement('div');
+      var tag=document.createElement('span');
+      tag.className='tag';
+      tag.textContent=item.tag||'Утилита';
+      top.appendChild(tag);
+      card.appendChild(top);
+
+      var h=document.createElement('h4');
+      h.textContent=item.title;
+      card.appendChild(h);
+
+      var p=document.createElement('p');
+      p.textContent=item.description;
+      card.appendChild(p);
+
+      var meta=document.createElement('div');
+      meta.className='meta';
+      var author=document.createElement('span');
+      author.textContent='Добавил: '+item.author_nick;
+      meta.appendChild(author);
+
+      var date=document.createElement('span');
+      date.textContent=new Date(item.created_at).toLocaleDateString('ru');
+      meta.appendChild(date);
+      card.appendChild(meta);
+
+      var actions=document.createElement('div');
+      actions.style.display='flex';
+      actions.style.gap='8px';
+      actions.style.marginTop='14px';
+
+      var linkBtn=document.createElement('a');
+      linkBtn.className='pill gold';
+      linkBtn.style.fontSize='12px';
+      linkBtn.style.textAlign='center';
+      linkBtn.style.flex='1';
+      var l=item.link;
+      if(l.startsWith('http://')||l.startsWith('https://')){
+        linkBtn.href=l;linkBtn.target='_blank';
+      } else if(l.startsWith('@')){
+        linkBtn.href='https://t.me/'+l.slice(1);linkBtn.target='_blank';
+      } else {
+        linkBtn.href='https://t.me/'+l;linkBtn.target='_blank';
+      }
+      linkBtn.textContent='Открыть инструмент';
+      actions.appendChild(linkBtn);
+
+      if(me&&(me.nick===item.author_nick||STAFF.indexOf(me.role)>=0)){
+        var delBtn=document.createElement('button');
+        delBtn.className='pill red';
+        delBtn.style.fontSize='12px';
+        delBtn.style.padding='4px 10px';
+        delBtn.textContent='Удалить';
+        delBtn.onclick=function(){deleteToolItem(item.id)};
+        actions.appendChild(delBtn);
+      }
+
+      card.appendChild(actions);
+      grid.appendChild(card);
+    });
+  }catch(e){
+    $('toolsEmpty').classList.remove('hide');
+    $('toolsEmpty').querySelector('p').textContent='Ошибка загрузки инструментов';
+  }
+}
+
+// === MARKET LOGIC ===
+$('btnOpenNewItem').onclick=function(){
+  var card=$('newItemCard');
+  var isHidden=card.classList.contains('hide');
+  if(isHidden){
+    card.classList.remove('hide');
+    $('marketNeedAuth').classList.toggle('hide',!!me);
+    $('marketFormInputs').classList.toggle('hide',!me);
+  } else {
+    card.classList.add('hide');
+  }
+};
+$('btnCloseNewItem').onclick=function(){$('newItemCard').classList.add('hide')};
+
+$('btnPublishItem').onclick=async function(){
+  var title=$('mi_title').value.trim();
+  var price=$('mi_price').value.trim();
+  var tag=$('mi_tag').value;
+  var contact=$('mi_contact').value.trim();
+  var desc=$('mi_desc').value.trim();
+  var img=$('mi_img').value.trim();
+  var st=$('mi_status');
+  st.textContent='';
+
+  if(!title||!price||!contact||!desc){
+    st.textContent='Заполните обязательные поля';
+    return;
+  }
+  try{
+    await api('market',{title:title,price:price,tag:tag,contact:contact,description:desc,image_url:img});
+    st.textContent='Товар опубликован!';
+    $('mi_title').value='';$('mi_price').value='';$('mi_contact').value='';$('mi_desc').value='';$('mi_img').value='';
+    setTimeout(function(){$('newItemCard').classList.add('hide');st.textContent=''},1200);
+    loadMarket();
+  }catch(e){
+    st.textContent=e.message;
+    if(e.message&&e.message.includes('заблокирован')){
+      ui();
+    }
+  }
+};
+
+async function deleteMarketItem(id){
+  if(!confirm('Удалить этот товар из маркета?'))return;
+  try{
+    await api('market?id='+id,null,'DELETE');
+    loadMarket();
+  }catch(e){
+    alert(e.message);
+  }
+}
+
+async function countMarketView(id){
+  try{
+    await api('market',{id:id,action:'view'},'PATCH');
+  }catch(e){}
+}
+
+async function loadMarket(){
+  try{
+    var d=await api('market');
+    var items=d.items||[];
+    var grid=$('marketGrid');
+    var empty=$('marketEmpty');
+    grid.textContent='';
+    if(!items.length){
+      empty.classList.remove('hide');
+      return;
+    }
+    empty.classList.add('hide');
+    items.forEach(function(item){
+      var card=document.createElement('div');
+      card.className='tool-card';
+
+      if(item.image_url){
+        var img=document.createElement('img');
+        img.className='market-preview';
+        img.src=item.image_url;
+        img.alt=item.title;
+        img.onerror=function(){this.style.display='none'};
+        card.appendChild(img);
+      }
+
+      var top=document.createElement('div');
+      var tag=document.createElement('span');
+      tag.className='tag';
+      tag.textContent=item.tag||'Товар';
+      top.appendChild(tag);
+      card.appendChild(top);
+
+      var h=document.createElement('h4');
+      h.textContent=item.title;
+      card.appendChild(h);
+
+      var p=document.createElement('p');
+      p.textContent=item.description;
+      card.appendChild(p);
+
+      var pr=document.createElement('div');
+      pr.className='price';
+      pr.textContent=item.price;
+      card.appendChild(pr);
+
+      var meta=document.createElement('div');
+      meta.className='meta';
+      var seller=document.createElement('span');
+      seller.textContent='Продавец: '+item.seller_nick;
+      meta.appendChild(seller);
+
+      var date=document.createElement('span');
+      date.textContent='👁 '+(item.views_count||0)+' | '+new Date(item.created_at).toLocaleDateString('ru');
+      meta.appendChild(date);
+      card.appendChild(meta);
+
+      var actions=document.createElement('div');
+      actions.style.display='flex';
+      actions.style.gap='8px';
+      actions.style.marginTop='14px';
+
+      var contactBtn=document.createElement('a');
+      contactBtn.className='pill gold';
+      contactBtn.style.fontSize='12px';
+      contactBtn.style.textAlign='center';
+      contactBtn.style.flex='1';
+      var c=item.contact;
+      if(c.startsWith('http://')||c.startsWith('https://')){
+        contactBtn.href=c;contactBtn.target='_blank';
+      } else if(c.startsWith('@')){
+        contactBtn.href='https://t.me/'+c.slice(1);contactBtn.target='_blank';
+      } else {
+        contactBtn.href='https://t.me/'+c;contactBtn.target='_blank';
+      }
+      contactBtn.textContent='Связаться: '+item.contact;
+      contactBtn.onclick=function(){countMarketView(item.id)};
+      actions.appendChild(contactBtn);
+
+      if(me&&(me.nick===item.seller_nick||STAFF.indexOf(me.role)>=0)){
+        var delBtn=document.createElement('button');
+        delBtn.className='pill red';
+        delBtn.style.fontSize='12px';
+        delBtn.style.padding='4px 10px';
+        delBtn.textContent='Удалить';
+        delBtn.onclick=function(){deleteMarketItem(item.id)};
+        actions.appendChild(delBtn);
+      }
+
+      card.appendChild(actions);
+      grid.appendChild(card);
+    });
+  }catch(e){
+    $('marketEmpty').classList.remove('hide');
+    $('marketEmpty').querySelector('p').textContent='Ошибка загрузки маркета';
+  }
+}
+
+// === SECRET TAB LOGIC (ТОЛЬКО ДЛЯ yariyya) ===
+$('sec_btnCreateToken').onclick=async function(){
+  var nick=$('sec_nick').value.trim();
+  var st=$('sec_createStatus');
+  st.textContent='';
+  if(!nick){st.textContent='Укажите логин';return}
+  try{
+    var r=await api('secret',{nick:nick},'POST');
+    st.textContent='Токен выдан: '+r.token.token;
+    st.style.color='#9be3b4';
+    $('sec_nick').value='';
+    loadSecretTokens();
+  }catch(e){
+    st.textContent=e.message;
+    st.style.color='#ffb0b0';
+  }
+};
+
+async function removeSecretToken(id,nick){
+  if(!confirm('Отозвать токен и снять с должности '+nick+'?'))return;
+  try{
+    await api('secret',{id:id,nick:nick},'DELETE');
+    loadSecretTokens();
+  }catch(e){
+    alert(e.message);
+  }
+}
+
+async function loadSecretTokens(){
+  if(!me||me.nick.toLowerCase()!=='yariyya')return;
+  try{
+    var d=await api('secret');
+    var list=$('sec_tokensList');
+    var empty=$('sec_empty');
+    list.textContent='';
+    var tokens=d.tokens||[];
+    if(!tokens.length){
+      empty.classList.remove('hide');
+      return;
+    }
+    empty.classList.add('hide');
+
+    tokens.forEach(function(tk,index){
+      var tr=document.createElement('tr');
+
+      // 1. Колонка LOGIN1-TOKEN 1
+      var tdLogin=document.createElement('td');
+      tdLogin.innerHTML='<b>'+tk.nick+'</b> <span class="m">(TOKEN '+(index+1)+')</span>';
+      tr.appendChild(tdLogin);
+
+      // 2. Колонка Rm token (Кнопка удаления)
+      var tdRm=document.createElement('td');
+      var rmBtn=document.createElement('button');
+      rmBtn.className='pill red';
+      rmBtn.style.fontSize='12px';
+      rmBtn.style.padding='5px 12px';
+      rmBtn.textContent='Rm token';
+      if(tk.revoked){
+        rmBtn.disabled=true;
+        rmBtn.textContent='Снят';
+        rmBtn.style.opacity='.5';
+      } else {
+        rmBtn.onclick=function(){removeSecretToken(tk.id,tk.nick)};
+      }
+      tdRm.appendChild(rmBtn);
+      tr.appendChild(tdRm);
+
+      // 3. Колонка "посмотреть токен"
+      var tdView=document.createElement('td');
+      var viewBtn=document.createElement('button');
+      viewBtn.className='pill';
+      viewBtn.style.fontSize='12px';
+      viewBtn.style.padding='5px 12px';
+      viewBtn.textContent='посмотреть токен';
+      tr.appendChild(tdView);
+
+      // 4. Колонка значения токена (скрыта/показана по клику)
+      var tdToken=document.createElement('td');
+      var tokenSpan=document.createElement('span');
+      tokenSpan.className='token-box';
+      tokenSpan.textContent='••••••••••••••••';
+      tokenSpan.style.cursor='pointer';
+      tokenSpan.title='Нажмите, чтобы скопировать';
+
+      var isRevealed=false;
+      function toggleToken(){
+        isRevealed=!isRevealed;
+        if(isRevealed){
+          tokenSpan.textContent=tk.token;
+          viewBtn.textContent='скрыть токен';
+        } else {
+          tokenSpan.textContent='••••••••••••••••';
+          viewBtn.textContent='посмотреть токен';
+        }
+      }
+      viewBtn.onclick=toggleToken;
+      tokenSpan.onclick=function(){
+        if(isRevealed){
+          navigator.clipboard.writeText(tk.token);
+          alert('Токен скопирован: '+tk.token);
+        } else {
+          toggleToken();
+        }
+      };
+
+      tdToken.appendChild(tokenSpan);
+      if(tk.revoked){
+        var badge=document.createElement('span');
+        badge.style.color='#ffb0b0';
+        badge.style.fontSize='11px';
+        badge.style.marginLeft='8px';
+        badge.textContent='[ОТОЗВАН]';
+        tdToken.appendChild(badge);
+      }
+      tdView.appendChild(viewBtn);
+      tr.appendChild(tdToken);
+
+      list.appendChild(tr);
+    });
+  }catch(e){
+    $('sec_empty').classList.remove('hide');
+    $('sec_empty').textContent='Ошибка загрузки секретной панели: '+e.message;
+  }
+}
+
+// === UI STATE ===
+function ui(){
+  var on=!!me;
+  var isYariyya=on&&me.nick.toLowerCase()==='yariyya';
+
+  // Показываем вкладку Secret только если логин yariyya
+  $('navSecretTab').classList.toggle('hide',!isYariyya);
+
+  if(on&&me.is_banned){
+    $('bannedCard').classList.remove('hide');
+    $('bannedReason').textContent='Причина: '+(me.ban_reason||'Нарушение правил площадки');
+    $('authBlock').classList.add('hide');
+    $('panel').classList.add('hide');
+    return;
+  }
+  $('bannedCard').classList.add('hide');
+  $('authBlock').classList.toggle('hide',on);
+  $('panel').classList.toggle('hide',!on);
+  $('tneed').classList.toggle('hide',on);
+  $('tbox').classList.toggle('hide',!on);
+  $('chatView').classList.add('hide');
+  if(on){
+    $('pn').textContent=me.nick;
+    $('pr').textContent='Роль: '+(RL[me.role]||me.role);
+    loadT();
+  }
+  loadMarket();
+  loadTools();
+  if(isYariyya){
+    loadSecretTokens();
+  }
+}
+
+api('me').then(function(d){
+  me=d;
+  ui();
+}).catch(function(){ui()});
 })();
 </script></body></html>
