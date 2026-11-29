@@ -30,7 +30,6 @@ module.exports = async (req, res) => {
       try {
         ex = await u.sb('users?nick=ilike.' + encodeURIComponent(lowerNick) + '&select=id,nick');
       } catch (e2) {
-        // Fallback to eq
         ex = await u.sb('users?nick=eq.' + encodeURIComponent(lowerNick) + '&select=id');
       }
     }
@@ -47,38 +46,50 @@ module.exports = async (req, res) => {
     const hash = u.hashPw(p);
     const role = (lowerNick === 'yariyya') ? 'owner' : 'user';
 
-    // 3. Создаем пользователя с безопасным fallback'ом на случай, если в таблице нет новых колонок
+    // 3. Создаем пользователя.
+    // Если в БД на колонке tg_id стоит NOT NULL, генерируем временный уникальный отрицательный ID
+    const dummyTgId = -Math.floor(Date.now() + Math.random() * 1000000);
+
+    const payloads = [
+      // Вариант 1: обычный (null в tg_id)
+      { nick: lowerNick, pass_hash: hash, role: role, is_banned: false },
+      // Вариант 2: без is_banned
+      { nick: lowerNick, pass_hash: hash, role: role },
+      // Вариант 3: с фиктивным tg_id, если в таблице NOT NULL на tg_id
+      { nick: lowerNick, pass_hash: hash, role: role, tg_id: dummyTgId, is_banned: false },
+      // Вариант 4: с фиктивным tg_id без is_banned
+      { nick: lowerNick, pass_hash: hash, role: role, tg_id: dummyTgId }
+    ];
+
     let created = null;
-    try {
-      const createdList = await u.sb('users', {
-        method: 'POST',
-        prefer: 'return=representation',
-        body: { nick: lowerNick, pass_hash: hash, role: role, is_banned: false }
-      });
-      created = createdList && createdList[0];
-    } catch (insertErr) {
-      // Если колонки is_banned еще нет в БД, пробуем вставить без неё
+    let lastError = null;
+
+    for (const body of payloads) {
       try {
-        const createdList = await u.sb('users', {
+        const resList = await u.sb('users', {
           method: 'POST',
           prefer: 'return=representation',
-          body: { nick: lowerNick, pass_hash: hash, role: role }
+          body: body
         });
-        created = createdList && createdList[0];
-      } catch (insertErr2) {
-        console.error('Insert user error:', insertErr2);
-        throw new Error('Не удалось создать пользователя: ' + (insertErr2.message || 'Ошибка базы данных'));
+        if (resList && resList[0] && resList[0].id) {
+          created = resList[0];
+          break;
+        }
+      } catch (err) {
+        lastError = err;
       }
     }
 
-    // Если база не вернула запись в ответе, запрашиваем созданного юзера
+    // Если запись не вернулась сразу, пробуем найти по нику
     if (!created || !created.id) {
-      const fetched = await u.sb('users?nick=eq.' + encodeURIComponent(lowerNick) + '&select=id,nick,role');
-      created = fetched && fetched[0];
+      try {
+        const fetched = await u.sb('users?nick=eq.' + encodeURIComponent(lowerNick) + '&select=id,nick,role');
+        created = fetched && fetched[0];
+      } catch (e) {}
     }
 
     if (!created || !created.id) {
-      return res.status(500).json({ error: 'Ошибка сохранения аккаунта в базе данных' });
+      throw new Error(lastError ? (lastError.message || 'Ошибка базы данных') : 'Не удалось сохранить пользователя');
     }
 
     // 4. Устанавливаем cookie сессии
