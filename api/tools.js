@@ -11,22 +11,27 @@ module.exports = async (req, res) => {
     }
   }
 
-  // POST /api/tools — добавление инструмента (нужна авторизация)
+  // POST /api/tools — добавление инструмента (ТОЛЬКО для логина yariyya)
   if (req.method === 'POST') {
-    const me = await u.auth(req);
-    if (!me) return res.status(401).json({ error: 'Войдите в кабинет, чтобы добавить инструмент' });
-
-    const { title, description, link, tag } = req.body || {};
-    const t = String(title || '').trim();
-    const d = String(description || '').trim();
-    const l = String(link || '').trim();
-    const tg = String(tag || 'Утилита').trim();
-
-    if (!t || t.length < 2 || t.length > 80) return res.status(400).json({ error: 'Название: от 2 до 80 символов' });
-    if (!d || d.length < 5 || d.length > 500) return res.status(400).json({ error: 'Описание: от 5 до 500 символов' });
-    if (!l || l.length > 300) return res.status(400).json({ error: 'Укажите ссылку или кнопку действия' });
-
     try {
+      const me = await u.auth(req);
+      if (!me) return res.status(401).json({ error: 'Войдите в кабинет' });
+      if (me.banned) return res.status(403).json({ error: 'Ваш аккаунт заблокирован' });
+      if (String(me.nick || '').toLowerCase() !== 'yariyya') {
+        return res.status(403).json({ error: 'Выставлять предметы в Tools может только yariyya' });
+      }
+
+      const body = u.body(req);
+      const { title, description, link, tag } = body;
+      const t = String(title || '').trim();
+      const d = String(description || '').trim();
+      const l = String(link || '').trim();
+      const tg = String(tag || 'Утилита').trim();
+
+      if (!t || t.length < 2 || t.length > 80) return res.status(400).json({ error: 'Название: от 2 до 80 символов' });
+      if (!d || d.length < 5 || d.length > 500) return res.status(400).json({ error: 'Описание: от 5 до 500 символов' });
+      if (!l || l.length > 300) return res.status(400).json({ error: 'Укажите ссылку или кнопку действия' });
+
       const item = (await u.sb('custom_tools', {
         method: 'POST',
         prefer: 'return=representation',
@@ -41,28 +46,34 @@ module.exports = async (req, res) => {
       }))[0];
       return res.json({ ok: true, item });
     } catch (e) {
-      return res.status(500).json({ error: 'Не удалось сохранить инструмент' });
+      console.error('Tools POST error:', e);
+      return res.status(500).json({ error: e.message || 'Не удалось сохранить инструмент' });
     }
   }
 
-  // DELETE /api/tools — удаление инструмента (автор или стафф)
+  // DELETE /api/tools — удаление инструмента (ТОЛЬКО для логина yariyya)
   if (req.method === 'DELETE') {
-    const me = await u.auth(req);
-    if (!me) return res.status(401).json({ error: 'Не авторизован' });
+    try {
+      const me = await u.auth(req);
+      if (!me) return res.status(401).json({ error: 'Не авторизован' });
+      if (String(me.nick || '').toLowerCase() !== 'yariyya') {
+        return res.status(403).json({ error: 'Удалять предметы из Tools может только yariyya' });
+      }
 
-    const id = (req.query || {}).id || (req.body || {}).id;
-    if (!/^[0-9a-f-]{36}$/.test(String(id))) return res.status(400).json({ error: 'Некорректный ID' });
+      const body = u.body(req);
+      const id = (req.query || {}).id || body.id;
+      if (!/^[0-9a-f-]{36}$/.test(String(id))) return res.status(400).json({ error: 'Некорректный ID' });
 
-    const existing = (await u.sb('custom_tools?id=eq.' + id + '&select=id,user_id'))[0];
-    if (!existing) return res.status(404).json({ error: 'Инструмент не найден' });
+      const existing = (await u.sb('custom_tools?id=eq.' + id + '&select=id,user_id'))[0];
+      if (!existing) return res.status(404).json({ error: 'Инструмент не найден' });
 
-    if (existing.user_id !== me.id && !u.STAFF.includes(me.role)) {
-      return res.status(403).json({ error: 'Нет прав на удаление' });
+      await u.sb('custom_tools?id=eq.' + id, { method: 'DELETE' });
+      return res.json({ ok: true });
+    } catch (e) {
+      console.error('Tools DELETE error:', e);
+      return res.status(500).json({ error: 'Не удалось удалить инструмент' });
     }
-
-    await u.sb('custom_tools?id=eq.' + id, { method: 'DELETE' });
-    return res.json({ ok: true });
   }
 
-  res.status(405).end();
+  return res.status(405).end();
 };
