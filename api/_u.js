@@ -23,13 +23,25 @@ const checkPw = (p, h) => {
 const mac = (p) => crypto.createHmac('sha256', SEC).update(p).digest('base64url');
 const sign = (uid) => { const p = Buffer.from(JSON.stringify({ u: uid, e: Date.now() + 7 * 864e5 })).toString('base64url'); return p + '.' + mac(p); };
 function verify(t) {
-  if (!t) return null;
-  const [p, s] = t.split('.');
-  if (!p || !s) return null;
-  const x = mac(p);
-  if (s.length !== x.length || !crypto.timingSafeEqual(Buffer.from(s), Buffer.from(x))) return null;
-  const d = JSON.parse(Buffer.from(p, 'base64url'));
-  return d.e > Date.now() ? d.u : null;
+  try {
+    if (!t) return null;
+    const [p, s] = String(t).split('.');
+    if (!p || !s) return null;
+    const x = mac(p);
+    if (s.length !== x.length || !crypto.timingSafeEqual(Buffer.from(s), Buffer.from(x))) return null;
+    const d = JSON.parse(Buffer.from(p, 'base64url'));
+    return d.e > Date.now() ? d.u : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function body(req) {
+  if (!req || req.body == null) return {};
+  if (typeof req.body === 'string') {
+    try { return JSON.parse(req.body); } catch (e) { return {}; }
+  }
+  return typeof req.body === 'object' ? req.body : {};
 }
 
 function makeCookie(uid, req) {
@@ -49,26 +61,34 @@ async function checkHelperToken(nick, token) {
   const t = String(token).trim();
   const n = String(nick).toLowerCase().trim();
   try {
-    const rows = await sb('helper_tokens?nick=eq.' + encodeURIComponent(n) + '&token=eq.' + encodeURIComponent(t) + '&is_active=eq.true&revoked=eq.false&select=id');
-    return rows && rows.length > 0;
+    const rows = await sb('helper_tokens?nick=ilike.' + encodeURIComponent(n) + '&token=eq.' + encodeURIComponent(t) + '&is_active=eq.true&revoked=eq.false&select=id');
+    return !!(rows && rows.length > 0);
   } catch (e) {
-    return false;
+    try {
+      const rows = await sb('helper_tokens?nick=eq.' + encodeURIComponent(n) + '&token=eq.' + encodeURIComponent(t) + '&is_active=eq.true&select=id');
+      return !!(rows && rows.length > 0);
+    } catch (e2) {
+      return false;
+    }
   }
 }
 
-// Проверка, был ли отозван токен у пользователя
+// Проверка, был ли отозван токен у пользователя (и нет ли нового активного токена)
 async function checkRevokedToken(nick) {
+  if (!nick) return false;
   const n = String(nick).toLowerCase().trim();
   try {
-    const rows = await sb('helper_tokens?nick=eq.' + encodeURIComponent(n) + '&revoked=eq.true&order=revoked_at.desc&limit=1&select=revoked');
-    return rows && rows.length > 0;
+    const active = await sb('helper_tokens?nick=ilike.' + encodeURIComponent(n) + '&is_active=eq.true&revoked=eq.false&limit=1&select=id');
+    if (active && active.length > 0) return false;
+    const rows = await sb('helper_tokens?nick=ilike.' + encodeURIComponent(n) + '&revoked=eq.true&order=revoked_at.desc&limit=1&select=revoked');
+    return !!(rows && rows.length > 0);
   } catch (e) {
     return false;
   }
 }
 
 async function auth(req) {
-  const m = /(?:^|; )sid=([^;]+)/.exec(req.headers.cookie || '');
+  const m = /(?:^|; )sid=([^;]+)/.exec((req && req.headers && req.headers.cookie) || '');
   const uid = verify(m && m[1]);
   if (!uid) return null;
   let user = null;
@@ -88,25 +108,29 @@ async function auth(req) {
   return user;
 }
 
-const tg = (method, body) => fetch('https://api.telegram.org/bot' + process.env.BOT_TOKEN + '/' + method, {
-  method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+const tg = (method, bodyData) => fetch('https://api.telegram.org/bot' + process.env.BOT_TOKEN + '/' + method, {
+  method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(bodyData)
 }).then((r) => r.json()).catch(() => null);
 
 // Список запрещенных категорий/слов для фильтрации вредоносных и психотропных товаров
-const FORBIDDEN_WORDS = [
-  'психотроп', 'наркот', 'соли', 'меф', 'кокаин', 'героин', 'спайс', 'травка',
-  'гашиш', 'weed', 'cannabis', 'cocaine', 'heroin', 'meth', 'speed', 'drugs',
-  'закладк', 'клад', 'вещества', 'порно', 'оружие', 'патроны', 'взрывчатк',
-  'фальшив', 'кардинг', 'дамп', 'дроп'
+const FORBIDDEN_STEMS = [
+  'психотроп', 'наркот', 'мефедрон', 'кокаин', 'героин', 'спайс',
+  'гашиш', 'cannabis', 'cocaine', 'heroin', 'закладчик', 'взрывчатк',
+  'оружие', 'патроны', 'порно', 'кардинг', 'фальшивомонет'
 ];
+const FORBIDDEN_WHOLE_WORDS = ['соли', 'меф', 'травка', 'weed', 'meth', 'drugs', 'клад', 'вещества'];
 
 function checkForbiddenText(str) {
   if (!str) return false;
   const lower = String(str).toLowerCase();
-  for (const w of FORBIDDEN_WORDS) {
+  for (const w of FORBIDDEN_STEMS) {
     if (lower.includes(w)) return w;
+  }
+  const words = lower.split(/[^a-zа-яё0-9]+/i).filter(Boolean);
+  for (const w of FORBIDDEN_WHOLE_WORDS) {
+    if (words.includes(w)) return w;
   }
   return false;
 }
 
-module.exports = { sb, hashPw, checkPw, sign, auth, tg, STAFF, checkHelperToken, checkRevokedToken, checkForbiddenText, makeCookie, clearCookie };
+module.exports = { sb, hashPw, checkPw, sign, auth, body, tg, STAFF, checkHelperToken, checkRevokedToken, checkForbiddenText, makeCookie, clearCookie };
