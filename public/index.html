@@ -203,7 +203,7 @@ summary{cursor:pointer;font-weight:600}details p{color:var(--mut);line-height:1.
     <h2>Tools</h2>
     <p class="sub" style="margin-left:0">Каталог полезных инструментов и утилит сообщества Obelisk Squad.</p>
   </div>
-  <button class="pill gold" id="btnOpenNewTool">+ Добавить инструмент</button>
+  <button class="pill gold hide" id="btnOpenNewTool">+ Добавить инструмент</button>
 </div>
 
 <div id="newToolCard" class="card hide" style="max-width:640px;margin:20px 0;min-height:0">
@@ -212,7 +212,7 @@ summary{cursor:pointer;font-weight:600}details p{color:var(--mut);line-height:1.
     <button class="pill" id="btnCloseNewTool" style="font-size:12px;padding:4px 10px">&times;</button>
   </div>
   <div id="toolsNeedAuth" class="hide" style="color:var(--mut);margin-bottom:10px">
-    Чтобы добавить инструмент, необходимо <a href="#account" style="color:#d8b36a">войти в кабинет</a>.
+    Добавлять инструменты в Tools может только владелец (yariyya).
   </div>
   <div id="toolsFormInputs">
     <input id="tl_title" placeholder="Название инструмента (например, DNS Checker)" maxlength="80">
@@ -238,7 +238,7 @@ summary{cursor:pointer;font-weight:600}details p{color:var(--mut);line-height:1.
 
 <div class="grid" id="toolsGrid" style="margin-top:20px"></div>
 <div id="toolsEmpty" class="card hide" style="text-align:center;padding:40px;min-height:0">
-  <p class="m">В разделе Tools пока пусто. Нажмите «+ Добавить инструмент», чтобы разместить первую утилиту!</p>
+  <p class="m">В разделе Tools пока пусто.</p>
 </div>
 </section>
 
@@ -248,13 +248,22 @@ summary{cursor:pointer;font-weight:600}details p{color:var(--mut);line-height:1.
   <div>
     <div class="eyebrow">Маркетплейс</div>
     <h2>Market</h2>
-    <p class="sub" style="margin-left:0">Товары от участников. Статистику просмотров и продаж смотрите в боте @Obeliskhelperbot через команду /stats.</p>
+    <p class="sub" style="margin-left:0">Утилиты, аккаунты, программы, промпты и коды от участников. Статистику просмотров и продаж смотрите в боте @Obeliskhelperbot через команду /stats.</p>
   </div>
   <button class="pill gold" id="btnOpenNewItem">+ Выставить товар</button>
 </div>
 
 <div class="alert-banner" style="font-size:13px;margin-top:16px">
   🛡️ <b>Правила безопасности Маркета:</b> Публикация психотропных/наркотических веществ, сомнительных препаратов или нелегальных услуг <b>строго запрещена</b>. Нарушители блокируются навсегда автоматически с уведомлением владельцу.
+</div>
+
+<div class="sub-tabs" id="marketFilterTabs" style="margin-top:16px">
+  <button class="pill on" data-mtag="Все">Все</button>
+  <button class="pill" data-mtag="Утилиты">Утилиты</button>
+  <button class="pill" data-mtag="Аккаунты">Аккаунты</button>
+  <button class="pill" data-mtag="Программы">Программы</button>
+  <button class="pill" data-mtag="Промпты">Промпты</button>
+  <button class="pill" data-mtag="Коды">Коды</button>
 </div>
 
 <div id="newItemCard" class="card hide" style="max-width:640px;margin:20px 0;min-height:0">
@@ -270,13 +279,11 @@ summary{cursor:pointer;font-weight:600}details p{color:var(--mut);line-height:1.
     <div class="row2">
       <input id="mi_price" placeholder="Цена (например, 500 ₽ или $10)" maxlength="30">
       <select id="mi_tag">
-        <option value="Скрипт">Скрипт</option>
-        <option value="Утилита">Утилита</option>
-        <option value="Дизайн">Дизайн</option>
-        <option value="Услуга">Услуга</option>
-        <option value="Бот">Бот</option>
-        <option value="Конфиг">Конфиг</option>
-        <option value="Другое">Другое</option>
+        <option value="Утилиты">Утилиты</option>
+        <option value="Аккаунты">Аккаунты</option>
+        <option value="Программы">Программы</option>
+        <option value="Промпты">Промпты</option>
+        <option value="Коды">Коды</option>
       </select>
     </div>
     <input id="mi_img" placeholder="Ссылка на фото товара (https://... URL картинки) [необязательно]">
@@ -350,21 +357,22 @@ summary{cursor:pointer;font-weight:600}details p{color:var(--mut);line-height:1.
 <div class="card" style="max-width:540px;min-height:0;margin-bottom:24px">
   <b>Выдать токен хелпера</b>
   <div style="display:flex;gap:10px;margin-top:10px">
-    <input id="sec_nick" placeholder="Логин пользователя (например, helper1)" style="margin:0">
-    <button class="pill gold" id="sec_btnCreateToken" style="flex-shrink:0">Создать токен</button>
+    <input id="sec_nick" list="sec_usersDatalist" placeholder="Логин пользователя (например, helper1)" style="margin:0" autocomplete="off">
+    <datalist id="sec_usersDatalist"></datalist>
+    <button class="pill gold" id="sec_btnCreateToken" style="flex-shrink:0">Create token</button>
   </div>
   <span class="m" id="sec_createStatus" style="display:inline-block;margin-top:6px"></span>
 </div>
 
-<!-- Таблица токенов по схеме пользователя -->
+<!-- Таблица токенов -->
 <div class="card" style="min-height:0;overflow-x:auto">
   <table class="secret-table">
     <thead>
       <tr>
-        <th style="width:220px">LOGIN1-TOKEN 1</th>
-        <th style="width:140px">Rm token</th>
-        <th style="width:180px">посмотреть токен</th>
+        <th style="width:220px">Логин и токен</th>
         <th>Токен доступа</th>
+        <th style="width:180px">Посмотреть токен</th>
+        <th style="width:140px">Rm token</th>
       </tr>
     </thead>
     <tbody id="sec_tokensList"></tbody>
@@ -389,10 +397,12 @@ e.style.cssText='width:'+s+'px;height:'+s+'px;left:'+Math.random()*100+'%;top:'+
 for(i=0;i<50;i++){e=document.createElement('i');e.style.cssText='left:'+Math.random()*100+'%;animation-duration:'+(8+Math.random()*12)+'s;animation-delay:-'+Math.random()*15+'s';sn.appendChild(e)}
 
 var PAGES=['home','tickets','tools','market','contacts','account','secret'];
+var authLoaded=false;
+function isYariyyaUser(){return !!(me&&me.nick&&me.nick.toLowerCase()==='yariyya')}
 function route(){
   var v=(location.hash||'#home').slice(1);
   if(PAGES.indexOf(v)<0)v='home';
-  if(v==='secret'&&(!me||me.nick.toLowerCase()!=='yariyya')){
+  if(v==='secret'&&authLoaded&&!isYariyyaUser()){
     v='home';
     location.hash='#home';
   }
@@ -401,9 +411,9 @@ function route(){
   if(v==='tickets'){showTicketList()}
   if(v==='market'){loadMarket()}
   if(v==='tools'){loadTools()}
-  if(v==='secret'){loadSecretTokens()}
+  if(v==='secret'&&isYariyyaUser()){loadSecretTokens()}
 }
-window.addEventListener('hashchange',route);route();
+window.addEventListener('hashchange',route);
 
 var BOT='Obeliskhelperbot',me=null,STAFF=['helper','mod','owner'],
 RL={user:'Человек',helper:'Хелпер',mod:'Модератор',owner:'Владелец'};
@@ -411,6 +421,7 @@ var currentHelperToken=sessionStorage.getItem('ob_helper_token')||'';
 var chatPoll=null;
 function $(i){return document.getElementById(i)}
 $('botl').href='https://t.me/'+BOT;$('botl').textContent='@'+BOT;
+route();
 
 async function api(p,b,m){
   var o={credentials:'same-origin',method:m||(b?'POST':'GET')};
@@ -525,7 +536,7 @@ $('btnExitHelper').onclick=function(){
 
 function checkHelperAccessState(){
   var hasToken=!!currentHelperToken;
-  var isPrivileged=me&&(me.role==='owner'||me.role==='mod');
+  var isPrivileged=(me&&(me.role==='owner'||me.role==='mod'))||isYariyyaUser();
   if(hasToken||isPrivileged){
     $('helperAuthBox').classList.add('hide');
     $('adm').classList.remove('hide');
@@ -540,6 +551,7 @@ function showTicketList(){
   $('tneed').classList.toggle('hide',!!me);
   $('chatView').classList.add('hide');
   if(chatPoll){clearInterval(chatPoll);chatPoll=null}
+  if(me)loadT();
 }
 
 function renderTicketItem(t,isStaff){
@@ -588,7 +600,15 @@ async function loadT(){
       $('adm').classList.add('hide');
       $('helperAuthBox').classList.remove('hide');
     }
-  }catch(e){}
+  }catch(e){
+    var mine=$('mine');
+    if(mine){
+      mine.textContent='';
+      var err=document.createElement('div');err.className='m';err.style.color='#ffb0b0';
+      err.textContent='Ошибка загрузки тикетов: '+e.message;
+      mine.appendChild(err);
+    }
+  }
 }
 
 function roleTag(role){
@@ -626,7 +646,7 @@ async function refreshChat(){
     msgs.scrollTop=msgs.scrollHeight;
     
     var acts=$('chatActions');acts.textContent='';
-    var canManage=(me&&(me.role==='owner'||me.role==='mod'))||!!currentHelperToken;
+    var canManage=(me&&(me.role==='owner'||me.role==='mod'))||isYariyyaUser()||!!currentHelperToken;
     if(canManage){
       var btn=document.createElement('button');
       btn.className='pill '+(d.ticket.status==='open'?'red':'green');
@@ -669,14 +689,15 @@ $('send').onclick=async function(){
   }catch(e){$('st').textContent=e.message}
 };
 
-// === TOOLS LOGIC ===
+// === TOOLS LOGIC (ТОЛЬКО ДЛЯ yariyya) ===
 $('btnOpenNewTool').onclick=function(){
+  if(!isYariyyaUser())return;
   var card=$('newToolCard');
   var isHidden=card.classList.contains('hide');
   if(isHidden){
     card.classList.remove('hide');
-    $('toolsNeedAuth').classList.toggle('hide',!!me);
-    $('toolsFormInputs').classList.toggle('hide',!me);
+    $('toolsNeedAuth').classList.add('hide');
+    $('toolsFormInputs').classList.remove('hide');
   } else {
     card.classList.add('hide');
   }
@@ -779,7 +800,7 @@ async function loadTools(){
       linkBtn.textContent='Открыть инструмент';
       actions.appendChild(linkBtn);
 
-      if(me&&(me.nick===item.author_nick||STAFF.indexOf(me.role)>=0)){
+      if(isYariyyaUser()){
         var delBtn=document.createElement('button');
         delBtn.className='pill red';
         delBtn.style.fontSize='12px';
@@ -799,6 +820,18 @@ async function loadTools(){
 }
 
 // === MARKET LOGIC ===
+var currentMarketTag='Все';
+var marketItemsCache=[];
+document.querySelectorAll('#marketFilterTabs [data-mtag]').forEach(function(btn){
+  btn.onclick=function(){
+    currentMarketTag=btn.dataset.mtag||'Все';
+    document.querySelectorAll('#marketFilterTabs [data-mtag]').forEach(function(b){
+      b.classList.toggle('on',b===btn);
+    });
+    renderMarketItems();
+  };
+});
+
 $('btnOpenNewItem').onclick=function(){
   var card=$('newItemCard');
   var isHidden=card.classList.contains('hide');
@@ -826,17 +859,20 @@ $('btnPublishItem').onclick=async function(){
     st.textContent='Заполните обязательные поля';
     return;
   }
+  $('btnPublishItem').disabled=true;
   try{
     await api('market',{title:title,price:price,tag:tag,contact:contact,description:desc,image_url:img});
     st.textContent='Товар опубликован!';
     $('mi_title').value='';$('mi_price').value='';$('mi_contact').value='';$('mi_desc').value='';$('mi_img').value='';
     setTimeout(function(){$('newItemCard').classList.add('hide');st.textContent=''},1200);
-    loadMarket();
+    await loadMarket();
   }catch(e){
     st.textContent=e.message;
     if(e.message&&e.message.includes('заблокирован')){
       ui();
     }
+  }finally{
+    $('btnPublishItem').disabled=false;
   }
 };
 
@@ -856,97 +892,107 @@ async function countMarketView(id){
   }catch(e){}
 }
 
+function renderMarketItems(){
+  var grid=$('marketGrid');
+  var empty=$('marketEmpty');
+  grid.textContent='';
+  var items=currentMarketTag==='Все'
+    ?marketItemsCache
+    :marketItemsCache.filter(function(it){return it.tag===currentMarketTag});
+  if(!items.length){
+    empty.classList.remove('hide');
+    empty.querySelector('p').textContent=currentMarketTag==='Все'
+      ?'В маркете пока нет товаров. Будьте первыми, кто выставит свой товар!'
+      :'В категории «'+currentMarketTag+'» пока нет товаров.';
+    return;
+  }
+  empty.classList.add('hide');
+  items.forEach(function(item){
+    var card=document.createElement('div');
+    card.className='tool-card';
+
+    if(item.image_url){
+      var img=document.createElement('img');
+      img.className='market-preview';
+      img.src=item.image_url;
+      img.alt=item.title;
+      img.onerror=function(){this.style.display='none'};
+      card.appendChild(img);
+    }
+
+    var top=document.createElement('div');
+    var tag=document.createElement('span');
+    tag.className='tag';
+    tag.textContent=item.tag||'Утилиты';
+    top.appendChild(tag);
+    card.appendChild(top);
+
+    var h=document.createElement('h4');
+    h.textContent=item.title;
+    card.appendChild(h);
+
+    var p=document.createElement('p');
+    p.textContent=item.description;
+    card.appendChild(p);
+
+    var pr=document.createElement('div');
+    pr.className='price';
+    pr.textContent=item.price;
+    card.appendChild(pr);
+
+    var meta=document.createElement('div');
+    meta.className='meta';
+    var seller=document.createElement('span');
+    seller.textContent='Продавец: '+item.seller_nick;
+    meta.appendChild(seller);
+
+    var date=document.createElement('span');
+    date.textContent='👁 '+(item.views_count||0)+' | '+new Date(item.created_at).toLocaleDateString('ru');
+    meta.appendChild(date);
+    card.appendChild(meta);
+
+    var actions=document.createElement('div');
+    actions.style.display='flex';
+    actions.style.gap='8px';
+    actions.style.marginTop='14px';
+
+    var contactBtn=document.createElement('a');
+    contactBtn.className='pill gold';
+    contactBtn.style.fontSize='12px';
+    contactBtn.style.textAlign='center';
+    contactBtn.style.flex='1';
+    var c=item.contact;
+    if(c.startsWith('http://')||c.startsWith('https://')){
+      contactBtn.href=c;contactBtn.target='_blank';
+    } else if(c.startsWith('@')){
+      contactBtn.href='https://t.me/'+c.slice(1);contactBtn.target='_blank';
+    } else {
+      contactBtn.href='https://t.me/'+c;contactBtn.target='_blank';
+    }
+    contactBtn.textContent='Связаться: '+item.contact;
+    contactBtn.onclick=function(){countMarketView(item.id)};
+    actions.appendChild(contactBtn);
+
+    if(me&&(me.nick===item.seller_nick||STAFF.indexOf(me.role)>=0||isYariyyaUser())){
+      var delBtn=document.createElement('button');
+      delBtn.className='pill red';
+      delBtn.style.fontSize='12px';
+      delBtn.style.padding='4px 10px';
+      delBtn.textContent='Удалить';
+      delBtn.onclick=function(){deleteMarketItem(item.id)};
+      actions.appendChild(delBtn);
+    }
+
+    card.appendChild(actions);
+    grid.appendChild(card);
+  });
+}
+
 async function loadMarket(){
   try{
     var d=await api('market');
-    var items=d.items||[];
-    var grid=$('marketGrid');
-    var empty=$('marketEmpty');
-    grid.textContent='';
-    if(!items.length){
-      empty.classList.remove('hide');
-      return;
-    }
-    empty.classList.add('hide');
-    items.forEach(function(item){
-      var card=document.createElement('div');
-      card.className='tool-card';
-
-      if(item.image_url){
-        var img=document.createElement('img');
-        img.className='market-preview';
-        img.src=item.image_url;
-        img.alt=item.title;
-        img.onerror=function(){this.style.display='none'};
-        card.appendChild(img);
-      }
-
-      var top=document.createElement('div');
-      var tag=document.createElement('span');
-      tag.className='tag';
-      tag.textContent=item.tag||'Товар';
-      top.appendChild(tag);
-      card.appendChild(top);
-
-      var h=document.createElement('h4');
-      h.textContent=item.title;
-      card.appendChild(h);
-
-      var p=document.createElement('p');
-      p.textContent=item.description;
-      card.appendChild(p);
-
-      var pr=document.createElement('div');
-      pr.className='price';
-      pr.textContent=item.price;
-      card.appendChild(pr);
-
-      var meta=document.createElement('div');
-      meta.className='meta';
-      var seller=document.createElement('span');
-      seller.textContent='Продавец: '+item.seller_nick;
-      meta.appendChild(seller);
-
-      var date=document.createElement('span');
-      date.textContent='👁 '+(item.views_count||0)+' | '+new Date(item.created_at).toLocaleDateString('ru');
-      meta.appendChild(date);
-      card.appendChild(meta);
-
-      var actions=document.createElement('div');
-      actions.style.display='flex';
-      actions.style.gap='8px';
-      actions.style.marginTop='14px';
-
-      var contactBtn=document.createElement('a');
-      contactBtn.className='pill gold';
-      contactBtn.style.fontSize='12px';
-      contactBtn.style.textAlign='center';
-      contactBtn.style.flex='1';
-      var c=item.contact;
-      if(c.startsWith('http://')||c.startsWith('https://')){
-        contactBtn.href=c;contactBtn.target='_blank';
-      } else if(c.startsWith('@')){
-        contactBtn.href='https://t.me/'+c.slice(1);contactBtn.target='_blank';
-      } else {
-        contactBtn.href='https://t.me/'+c;contactBtn.target='_blank';
-      }
-      contactBtn.textContent='Связаться: '+item.contact;
-      contactBtn.onclick=function(){countMarketView(item.id)};
-      actions.appendChild(contactBtn);
-
-      if(me&&(me.nick===item.seller_nick||STAFF.indexOf(me.role)>=0)){
-        var delBtn=document.createElement('button');
-        delBtn.className='pill red';
-        delBtn.style.fontSize='12px';
-        delBtn.style.padding='4px 10px';
-        delBtn.textContent='Удалить';
-        delBtn.onclick=function(){deleteMarketItem(item.id)};
-        actions.appendChild(delBtn);
-      }
-
-      card.appendChild(actions);
-      grid.appendChild(card);
-    });
+    marketItemsCache=d.items||[];
+    renderMarketItems();
   }catch(e){
     $('marketEmpty').classList.remove('hide');
     $('marketEmpty').querySelector('p').textContent='Ошибка загрузки маркета';
@@ -958,33 +1004,47 @@ $('sec_btnCreateToken').onclick=async function(){
   var nick=$('sec_nick').value.trim();
   var st=$('sec_createStatus');
   st.textContent='';
-  if(!nick){st.textContent='Укажите логин';return}
+  if(!nick){st.textContent='Укажите логин';st.style.color='#ffb0b0';return}
+  $('sec_btnCreateToken').disabled=true;
   try{
     var r=await api('secret',{nick:nick},'POST');
     st.textContent='Токен выдан: '+r.token.token;
     st.style.color='#9be3b4';
     $('sec_nick').value='';
-    loadSecretTokens();
+    await loadSecretTokens();
   }catch(e){
     st.textContent=e.message;
     st.style.color='#ffb0b0';
+  }finally{
+    $('sec_btnCreateToken').disabled=false;
   }
 };
+$('sec_nick').onkeydown=function(e){if(e.key==='Enter')$('sec_btnCreateToken').click()};
 
 async function removeSecretToken(id,nick){
-  if(!confirm('Отозвать токен и снять с должности '+nick+'?'))return;
+  if(!confirm('Отозвать токен для '+nick+'? После этого его личный токен перестанет работать.'))return;
   try{
-    await api('secret',{id:id,nick:nick},'DELETE');
-    loadSecretTokens();
+    await api('secret?id='+encodeURIComponent(id)+'&nick='+encodeURIComponent(nick),null,'DELETE');
+    await loadSecretTokens();
   }catch(e){
     alert(e.message);
   }
 }
 
 async function loadSecretTokens(){
-  if(!me||me.nick.toLowerCase()!=='yariyya')return;
+  if(!isYariyyaUser())return;
   try{
     var d=await api('secret');
+    var dl=$('sec_usersDatalist');
+    if(dl){
+      dl.textContent='';
+      (d.users||[]).forEach(function(u){
+        var opt=document.createElement('option');
+        opt.value=u.nick;
+        dl.appendChild(opt);
+      });
+    }
+
     var list=$('sec_tokensList');
     var empty=$('sec_empty');
     list.textContent='';
@@ -998,12 +1058,78 @@ async function loadSecretTokens(){
     tokens.forEach(function(tk,index){
       var tr=document.createElement('tr');
 
-      // 1. Колонка LOGIN1-TOKEN 1
+      // 1. Логин и статус токена
       var tdLogin=document.createElement('td');
-      tdLogin.innerHTML='<b>'+tk.nick+'</b> <span class="m">(TOKEN '+(index+1)+')</span>';
+      var bNick=document.createElement('b');
+      bNick.textContent=tk.nick;
+      var sIdx=document.createElement('span');
+      sIdx.className='m';
+      sIdx.textContent=' (TOKEN '+(index+1)+')';
+      tdLogin.appendChild(bNick);
+      tdLogin.appendChild(sIdx);
+      if(tk.revoked){
+        var revTag=document.createElement('div');
+        revTag.style.color='#ffb0b0';
+        revTag.style.fontSize='11px';
+        revTag.textContent='Отозван';
+        tdLogin.appendChild(revTag);
+      } else if(tk.is_active===false){
+        var oldTag=document.createElement('div');
+        oldTag.style.color='#d8b36a';
+        oldTag.style.fontSize='11px';
+        oldTag.textContent='Неактивен';
+        tdLogin.appendChild(oldTag);
+      } else {
+        var actTag=document.createElement('div');
+        actTag.style.color='#9be3b4';
+        actTag.style.fontSize='11px';
+        actTag.textContent='Активен';
+        tdLogin.appendChild(actTag);
+      }
       tr.appendChild(tdLogin);
 
-      // 2. Колонка Rm token (Кнопка удаления)
+      // 2. Значение токена (скрыто/показано по клику)
+      var tdToken=document.createElement('td');
+      var tokenSpan=document.createElement('span');
+      tokenSpan.className='token-box';
+      tokenSpan.textContent='••••••••••••••••';
+      tokenSpan.style.cursor='pointer';
+      tokenSpan.title='Нажмите, чтобы посмотреть или скопировать';
+      tdToken.appendChild(tokenSpan);
+      tr.appendChild(tdToken);
+
+      // 3. Посмотреть токен
+      var tdView=document.createElement('td');
+      var viewBtn=document.createElement('button');
+      viewBtn.className='pill';
+      viewBtn.style.fontSize='12px';
+      viewBtn.style.padding='5px 12px';
+      viewBtn.textContent='Посмотреть токен';
+      tdView.appendChild(viewBtn);
+      tr.appendChild(tdView);
+
+      var isRevealed=false;
+      function toggleToken(){
+        isRevealed=!isRevealed;
+        if(isRevealed){
+          tokenSpan.textContent=tk.token;
+          viewBtn.textContent='Скрыть токен';
+        } else {
+          tokenSpan.textContent='••••••••••••••••';
+          viewBtn.textContent='Посмотреть токен';
+        }
+      }
+      viewBtn.onclick=toggleToken;
+      tokenSpan.onclick=function(){
+        if(isRevealed){
+          if(navigator.clipboard)navigator.clipboard.writeText(tk.token).catch(function(){});
+          alert('Токен скопирован: '+tk.token);
+        } else {
+          toggleToken();
+        }
+      };
+
+      // 4. Rm token рядом с каждым логином и токеном
       var tdRm=document.createElement('td');
       var rmBtn=document.createElement('button');
       rmBtn.className='pill red';
@@ -1012,63 +1138,13 @@ async function loadSecretTokens(){
       rmBtn.textContent='Rm token';
       if(tk.revoked){
         rmBtn.disabled=true;
-        rmBtn.textContent='Снят';
+        rmBtn.textContent='Отозван';
         rmBtn.style.opacity='.5';
       } else {
         rmBtn.onclick=function(){removeSecretToken(tk.id,tk.nick)};
       }
       tdRm.appendChild(rmBtn);
       tr.appendChild(tdRm);
-
-      // 3. Колонка "посмотреть токен"
-      var tdView=document.createElement('td');
-      var viewBtn=document.createElement('button');
-      viewBtn.className='pill';
-      viewBtn.style.fontSize='12px';
-      viewBtn.style.padding='5px 12px';
-      viewBtn.textContent='посмотреть токен';
-      tr.appendChild(tdView);
-
-      // 4. Колонка значения токена (скрыта/показана по клику)
-      var tdToken=document.createElement('td');
-      var tokenSpan=document.createElement('span');
-      tokenSpan.className='token-box';
-      tokenSpan.textContent='••••••••••••••••';
-      tokenSpan.style.cursor='pointer';
-      tokenSpan.title='Нажмите, чтобы скопировать';
-
-      var isRevealed=false;
-      function toggleToken(){
-        isRevealed=!isRevealed;
-        if(isRevealed){
-          tokenSpan.textContent=tk.token;
-          viewBtn.textContent='скрыть токен';
-        } else {
-          tokenSpan.textContent='••••••••••••••••';
-          viewBtn.textContent='посмотреть токен';
-        }
-      }
-      viewBtn.onclick=toggleToken;
-      tokenSpan.onclick=function(){
-        if(isRevealed){
-          navigator.clipboard.writeText(tk.token);
-          alert('Токен скопирован: '+tk.token);
-        } else {
-          toggleToken();
-        }
-      };
-
-      tdToken.appendChild(tokenSpan);
-      if(tk.revoked){
-        var badge=document.createElement('span');
-        badge.style.color='#ffb0b0';
-        badge.style.fontSize='11px';
-        badge.style.marginLeft='8px';
-        badge.textContent='[ОТОЗВАН]';
-        tdToken.appendChild(badge);
-      }
-      tdView.appendChild(viewBtn);
-      tr.appendChild(tdToken);
 
       list.appendChild(tr);
     });
@@ -1081,10 +1157,15 @@ async function loadSecretTokens(){
 // === UI STATE ===
 function ui(){
   var on=!!me;
-  var isYariyya=on&&me.nick.toLowerCase()==='yariyya';
+  var isYariyya=isYariyyaUser();
 
-  // Показываем вкладку Secret только если логин yariyya
+  // Показываем вкладку Secret и кнопку добавления Tools только если логин yariyya
   $('navSecretTab').classList.toggle('hide',!isYariyya);
+  $('btnOpenNewTool').classList.toggle('hide',!isYariyya);
+  if(!isYariyya){$('newToolCard').classList.add('hide')}
+
+  $('marketNeedAuth').classList.toggle('hide',on);
+  $('marketFormInputs').classList.toggle('hide',!on);
 
   if(on&&me.is_banned){
     $('bannedCard').classList.remove('hide');
@@ -1113,7 +1194,13 @@ function ui(){
 
 api('me').then(function(d){
   me=d;
+  authLoaded=true;
   ui();
-}).catch(function(){ui()});
+  route();
+}).catch(function(){
+  authLoaded=true;
+  ui();
+  route();
+});
 })();
 </script></body></html>
